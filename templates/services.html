@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block title %}Услуги{% endblock %}
+{% block content %}
+<h1>Дополнительные услуги</h1>
+<form class="row" method="post" style="max-width:600px;margin-bottom:14px">
+  <div><label>Название</label><input name="name" required></div>
+  <div><label>Цена, ₽</label><input type="number" name="price" min="0" required></div>
+  <div class="auto"><button class="btn">Добавить</button></div>
+</form>
+<table><tr><th>Услуга</th><th>Цена</th><th>Оказано раз</th><th>Выручка</th></tr>
+{% for s in services %}<tr><td>{{ s.name }}</td><td>{{ s.price|money }}</td><td>{{ s.sold }}</td><td>{{ s.revenue|money }}</td></tr>{% endfor %}
+</table>
+{% endblock %}

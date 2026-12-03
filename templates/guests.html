@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% block title %}Гости{% endblock %}
+{% block content %}
+<h1>Гости</h1>
+<div class="grid g2">
+<form method="get">
+  <h2>Поиск</h2>
+  <div class="row"><div><input name="q" value="{{ q }}" placeholder="ФИО, паспорт или телефон"></div><div class="auto"><button class="btn">Найти</button></div></div>
+</form>
+<form method="post">
+  <h2>Новый гость</h2>
+  <div class="row">
+    <div><input name="full_name" required placeholder="ФИО *"></div>
+    <div><input name="passport" required placeholder="Паспорт * (1234 567890)" pattern="\d{4} \d{6}"></div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <div><input type="date" name="birth_date" title="Дата рождения"></div>
+    <div><input name="phone" placeholder="Телефон"></div>
+    <div><input name="email" type="email" placeholder="Email"></div>
+    <div class="auto"><button class="btn">Добавить</button></div>
+  </div>
+</form>
+</div>
+<table style="margin-top:14px">
+  <tr><th>ФИО</th><th>Паспорт</th><th>Телефон</th><th>Email</th><th>Визитов</th><th></th></tr>
+  {% for g in guests %}
+  <tr><td><a href="{{ url_for('guest_detail', guest_id=g.id) }}">{{ g.full_name }}</a></td><td>{{ g.passport }}</td>
+    <td>{{ g.phone or '' }}</td><td>{{ g.email or '' }}</td><td>{{ g.visits }}</td>
+    <td>{% if g.staying %}<span class="badge b-ok">проживает</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">Никого не найдено</td></tr>{% endfor %}
+</table>
+{% endblock %}

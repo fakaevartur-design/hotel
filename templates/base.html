@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Гостиница{% endblock %} — Гостиница</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><nav class="nav">
+  <a class="logo" href="{{ url_for('index') }}">Гостиница</a>
+  {% if user %}
+  {% set ep = request.endpoint or '' %}
+  <a href="{{ url_for('index') }}" class="{{ 'active' if ep=='index' }}">Сводка</a>
+  <a href="{{ url_for('search') }}" class="{{ 'active' if ep=='search' }}">Поиск номера</a>
+  <a href="{{ url_for('bookings') }}" class="{{ 'active' if ep.startswith('booking') }}">Бронирования</a>
+  <a href="{{ url_for('rooms') }}" class="{{ 'active' if ep.startswith('room_') or ep=='rooms' }}">Номера</a>
+  <a href="{{ url_for('room_types') }}" class="{{ 'active' if ep.startswith('room_type') }}">Категории</a>
+  <a href="{{ url_for('guests') }}" class="{{ 'active' if ep.startswith('guest') }}">Гости</a>
+  <a href="{{ url_for('services') }}" class="{{ 'active' if ep=='services' }}">Услуги</a>
+  <span class="sp"></span>
+  <span>{{ user.username }}</span> <a href="{{ url_for('logout') }}">Выйти</a>
+  {% endif %}
+</nav></header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}{% block title %}Категории номеров{% endblock %}
+{% block content %}
+<h1>Категории номеров</h1>
+<table>
+  <tr><th>Категория</th><th>Мест</th><th>Номеров</th><th>Броней</th><th>Выручка</th><th>Цена за ночь</th></tr>
+  {% for t in types %}
+  <tr><td>{{ t.name }}</td><td>{{ t.capacity }}</td><td>{{ t.rooms }}</td><td>{{ t.bookings }}</td><td>{{ t.revenue|money }}</td>
+    <td><form class="row" method="post" action="{{ url_for('room_type_price', type_id=t.id) }}">
+      <div><input type="number" name="price_per_night" step="100" min="1" value="{{ t.price_per_night|int }}"></div>
+      <div class="auto"><button class="btn">OK</button></div></form></td></tr>
+  {% endfor %}
+</table>
+<div class="grid g2" style="margin-top:16px">
+<form method="post">
+  <h2>Новая категория</h2>
+  <label>Название</label><input name="name" required>
+  <div class="row">
+    <div><label>Мест</label><input type="number" name="capacity" min="1" max="10" value="2" required></div>
+    <div><label>Цена за ночь, ₽</label><input type="number" name="price_per_night" min="1" required></div>
+  </div>
+  <label>Описание</label><textarea name="description"></textarea>
+  <p><button class="btn">Добавить категорию</button></p>
+</form>
+<form method="post" action="{{ url_for('room_new') }}">
+  <h2>Новый номер</h2>
+  <div class="row">
+    <div><label>Номер</label><input name="number" required></div>
+    <div><label>Этаж</label><input type="number" name="floor" min="1" value="1" required></div>
+  </div>
+  <label>Категория</label><select name="type_id">{% for t in types %}<option value="{{ t.id }}">{{ t.name }}</option>{% endfor %}</select>
+  <p><button class="btn">Добавить номер</button></p>
+</form>
+</div>
+{% endblock %}

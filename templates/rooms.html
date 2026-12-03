@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% block title %}Номера{% endblock %}
+{% block content %}
+<h1>Номерной фонд</h1>
+<div class="tabs">
+  {% for k, v in [('', 'Все'), ('free','Свободные'), ('occupied','Занятые'), ('repair','На ремонте')] %}
+  <a href="{{ url_for('rooms', state=k or None) }}" class="{{ 'on' if state==k }}">{{ v }}</a>{% endfor %}
+</div>
+<table>
+  <tr><th>Номер</th><th>Этаж</th><th>Категория</th><th>Мест</th><th>Цена/ночь</th><th>Сегодня</th></tr>
+  {% for r in rooms %}
+  <tr><td><a href="{{ url_for('room_detail', room_id=r.id) }}">{{ r.number }}</a></td><td>{{ r.floor }}</td><td>{{ r.room_type }}</td>
+    <td>{{ r.capacity }}</td><td>{{ r.price_per_night|money }}</td>
+    <td>{% if r.state == 'free' %}<span class="badge b-ok">свободен</span>
+        {% elif r.state == 'repair' %}<span class="badge b-grey">ремонт</span>
+        {% else %}<span class="badge b-err">занят</span> <span class="small">{{ r.guest }}, до {{ r.busy_until|d }}</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">Нет номеров</td></tr>{% endfor %}
+</table>
+<p class="muted small">Добавить номер можно на странице «Категории».</p>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% from '_status.html' import status, actions with context %}
+{% block title %}Бронь №{{ b.id }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Бронь №{{ b.id }} {{ status(b.status) }}</h1><div>{{ actions(b) }}</div></div>
+<div class="grid g2">
+<div>
+<table>
+  <tr><th>Гость</th><td><a href="{{ url_for('guest_detail', guest_id=b.guest_id) }}">{{ b.guest }}</a>, {{ b.phone or '' }}</td></tr>
+  <tr><th>Номер</th><td><a href="{{ url_for('room_detail', room_id=b.room_id) }}">{{ b.room_number }}</a> ({{ b.room_type }})</td></tr>
+  <tr><th>Проживание</th><td>{{ b.check_in|d }} — {{ b.check_out|d }}, {{ b.nights }} ноч., {{ b.guests_count }} чел.</td></tr>
+  <tr><th>Цена за ночь</th><td>{{ b.price_per_night|money }}</td></tr>
+  <tr><th>Проживание итого</th><td>{{ (b.nights * b.price_per_night)|money }}</td></tr>
+  <tr><th>Услуги итого</th><td>{{ (b.total_cost - b.nights * b.price_per_night)|money }}</td></tr>
+  <tr><th>К оплате</th><td><b>{{ b.total_cost|money }}</b></td></tr>
+  <tr><th>Создана</th><td>{{ b.created_at.strftime('%d.%m.%Y %H:%M') }}</td></tr>
+</table>
+</div>
+<div>
+<h2 style="margin-top:0">Дополнительные услуги</h2>
+<table><tr><th>Услуга</th><th>Кол-во</th><th>Цена</th><th>Сумма</th><th></th></tr>
+{% for i in items %}
+<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ i.price|money }}</td><td>{{ (i.price * i.quantity)|money }}</td>
+<td>{% if b.status in ('booked','checked_in') %}<form class="inline" method="post" action="{{ url_for('booking_remove_service', item_id=i.id) }}"><button class="btn">Удалить</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Услуг нет</td></tr>{% endfor %}
+</table>
+{% if b.status in ('booked','checked_in') %}
+<form class="row" method="post" action="{{ url_for('booking_add_service', booking_id=b.id) }}" style="margin-top:8px">
+  <div><label>Услуга</label><select name="service_id">{% for s in services %}<option value="{{ s.id }}">{{ s.name }} — {{ s.price|money }}</option>{% endfor %}</select></div>
+  <div style="max-width:90px;min-width:70px"><label>Кол-во</label><input type="number" name="quantity" min="1" value="1"></div>
+  <div class="auto"><button class="btn">Добавить</button></div>
+</form>
+{% endif %}
+</div>
+</div>
+{% endblock %}

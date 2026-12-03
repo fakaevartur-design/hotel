@@ -1,0 +1,11 @@
+{% macro status(s) -%}
+<span class="badge {{ {'booked':'b-warn','checked_in':'b-ok','checked_out':'b-grey','cancelled':'b-err'}[s] }}">{{ STATUS[s] }}</span>
+{%- endmacro %}
+{% macro actions(b) -%}
+{% if b.status == 'booked' %}
+<form class="inline" method="post" action="{{ url_for('booking_status', booking_id=b.id) }}"><input type="hidden" name="status" value="checked_in"><button class="btn">Заселить</button></form>
+<form class="inline" method="post" action="{{ url_for('booking_status', booking_id=b.id) }}" onsubmit="return confirm('Отменить бронь?')"><input type="hidden" name="status" value="cancelled"><button class="btn">Отменить</button></form>
+{% elif b.status == 'checked_in' %}
+<form class="inline" method="post" action="{{ url_for('booking_status', booking_id=b.id) }}"><input type="hidden" name="status" value="checked_out"><button class="btn">Выселить</button></form>
+{% endif %}
+{%- endmacro %}

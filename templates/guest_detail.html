@@ -1,0 +1,31 @@
+{% extends 'base.html' %}{% from '_status.html' import status with context %}
+{% block title %}{{ g.full_name }}{% endblock %}
+{% block content %}
+<div class="head"><h1>{{ g.full_name }}</h1>
+<form class="inline" method="post" action="{{ url_for('guest_delete', guest_id=g.id) }}" onsubmit="return confirm('Удалить гостя?')"><button class="btn">Удалить</button></form></div>
+<div class="stats">
+  <div class="stat"><b>{{ stats.visits }}</b><span>завершённых визитов</span></div>
+  <div class="stat"><b>{{ stats.nights }}</b><span>ночей</span></div>
+  <div class="stat"><b>{{ stats.spent|money }}</b><span>потрачено</span></div>
+  <div class="stat"><b>{{ stats.upcoming }}</b><span>предстоящих броней</span></div>
+</div>
+<form method="post" action="{{ url_for('guest_edit', guest_id=g.id) }}" style="max-width:600px">
+  <label>ФИО</label><input name="full_name" value="{{ g.full_name }}" required>
+  <div class="row">
+    <div><label>Паспорт</label><input name="passport" value="{{ g.passport }}" required pattern="\d{4} \d{6}"></div>
+    <div><label>Дата рождения</label><input type="date" name="birth_date" value="{{ g.birth_date or '' }}"></div>
+  </div>
+  <div class="row">
+    <div><label>Телефон</label><input name="phone" value="{{ g.phone or '' }}"></div>
+    <div><label>Email</label><input type="email" name="email" value="{{ g.email or '' }}"></div>
+  </div>
+  <p><button class="btn">Сохранить</button> <a class="btn" href="{{ url_for('search') }}">Забронировать номер</a></p>
+</form>
+<h2>История проживания</h2>
+<table><tr><th>№</th><th>Номер</th><th>Заезд</th><th>Выезд</th><th>Ночей</th><th>Сумма</th><th>Статус</th></tr>
+{% for b in bookings %}
+<tr><td><a href="{{ url_for('booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td>{{ b.room_number }} <span class="small muted">{{ b.room_type }}</span></td>
+<td>{{ b.check_in|d }}</td><td>{{ b.check_out|d }}</td><td>{{ b.nights }}</td><td>{{ b.total_cost|money }}</td><td>{{ status(b.status) }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Бронирований нет</td></tr>{% endfor %}
+</table>
+{% endblock %}

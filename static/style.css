@@ -1,0 +1,36 @@
+body{margin:0;font:14px/1.45 Arial,Helvetica,sans-serif;background:#fff;color:#000}
+a{color:#0645ad}
+header{border-bottom:1px solid #999;background:#f0f0f0}
+.nav{max-width:1000px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:14px;align-items:baseline}
+.nav .logo{font-weight:bold;color:#000;text-decoration:none;margin-right:10px}
+.nav a.active{font-weight:bold;color:#000;text-decoration:none}
+.nav .sp{flex:1}
+main{max-width:1000px;margin:0 auto;padding:12px}
+h1{font-size:20px;margin:10px 0}h2{font-size:16px;margin:14px 0 6px}
+.card{margin-bottom:16px}
+.grid.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stats{margin:0 0 12px}.stat{display:inline-block;margin-right:20px}.stat b{font-weight:bold}.stat span{color:#444;margin-left:4px}
+.stat.red b{color:#c00}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #bbb;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eee}
+.muted{color:#666}.small{font-size:12px}
+.badge{font-size:12px}.b-err{color:#c00}.b-ok{color:#060}.b-grey,.b-warn{color:#666}
+form.inline{display:inline}
+input,select,textarea{font:inherit;padding:2px 4px;max-width:100%}
+input:not([type=checkbox]),select,textarea{width:100%;box-sizing:border-box}
+textarea{height:70px}
+label{display:block;margin:6px 0 2px}
+.row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.row>.auto{flex:0 0 auto;min-width:0}
+.btn{font:inherit;padding:2px 10px;cursor:pointer}
+a.btn{color:#000;text-decoration:none;border:1px solid #888;background:#eee;padding:1px 8px;display:inline-block}
+.flash{padding:6px 8px;margin-bottom:10px;border:1px solid}
+.flash.ok{border-color:#6a6;background:#efe}.flash.error{border-color:#c66;background:#fee}
+.tabs{margin-bottom:8px}.tabs a{margin-right:12px}.tabs a.on{font-weight:bold;color:#000;text-decoration:none}
+.bar{display:none}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.login{max-width:300px}
+.checks{max-height:180px;overflow:auto;border:1px solid #bbb;padding:4px}
+.checks label{margin:2px 0}
+.check-inline{margin:0}
+@media(max-width:700px){.grid.g2{grid-template-columns:1fr}}

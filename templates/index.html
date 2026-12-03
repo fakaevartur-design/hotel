@@ -1,0 +1,42 @@
+{% extends 'base.html' %}{% from '_status.html' import actions with context %}
+{% block title %}Сводка{% endblock %}
+{% block content %}
+<h1>Сводка на {{ today|d }}</h1>
+<div class="stats">
+  <div class="stat"><b>{{ stats.rooms }}</b><span>номеров всего</span></div>
+  <div class="stat"><b>{{ stats.occupied }}</b><span>занято</span></div>
+  <div class="stat"><b>{{ stats.free }}</b><span>свободно</span></div>
+  <div class="stat"><b>{{ stats.repair }}</b><span>на ремонте</span></div>
+  <div class="stat"><b>{{ ((stats.occupied / (stats.rooms - stats.repair)) * 100)|round|int if stats.rooms > stats.repair else 0 }}%</b><span>загрузка</span></div>
+  <div class="stat"><b>{{ stats.guests }}</b><span>гостей в базе</span></div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <h2>Заезды (сегодня и завтра)</h2>
+    <table><tr><th>Номер</th><th>Гость</th><th>Заезд</th><th></th></tr>
+    {% for b in arrivals %}
+      <tr><td><a href="{{ url_for('booking_detail', booking_id=b.id) }}">{{ b.room_number }}</a></td><td>{{ b.guest }}</td>
+      <td>{{ b.check_in|d }}{% if b.check_in < today %} <span class="badge b-err">опоздание</span>{% endif %}</td><td>{{ actions(b) }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Нет</td></tr>{% endfor %}</table>
+  </div>
+  <div class="card">
+    <h2>Выезды (сегодня и завтра)</h2>
+    <table><tr><th>Номер</th><th>Гость</th><th>Выезд</th><th>К оплате</th><th></th></tr>
+    {% for b in departures %}
+      <tr><td><a href="{{ url_for('booking_detail', booking_id=b.id) }}">{{ b.room_number }}</a></td><td>{{ b.guest }}</td>
+      <td>{{ b.check_out|d }}</td><td>{{ b.total_cost|money }}</td><td>{{ actions(b) }}</td></tr>
+    {% else %}<tr><td colspan="5" class="muted">Нет</td></tr>{% endfor %}</table>
+  </div>
+  <div class="card">
+    <h2>Выручка по месяцам</h2>
+    <table><tr><th>Месяц</th><th>Броней</th><th>Ночей</th><th>Выручка</th></tr>
+    {% for r in revenue %}<tr><td>{{ r.month.strftime('%m.%Y') }}</td><td>{{ r.bookings }}</td><td>{{ r.nights }}</td><td>{{ r.revenue|money }}</td></tr>
+    {% else %}<tr><td colspan="4" class="muted">Нет данных</td></tr>{% endfor %}</table>
+  </div>
+  <div class="card">
+    <h2>По категориям номеров</h2>
+    <table><tr><th>Категория</th><th>Номеров</th><th>Броней</th><th>Выручка</th></tr>
+    {% for t in types %}<tr><td>{{ t.name }}</td><td>{{ t.rooms }}</td><td>{{ t.bookings }}</td><td>{{ t.revenue|money }}</td></tr>{% endfor %}</table>
+  </div>
+</div>
+{% endblock %}

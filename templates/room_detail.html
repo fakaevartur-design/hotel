@@ -1,0 +1,36 @@
+{% extends 'base.html' %}{% from '_status.html' import status with context %}
+{% block title %}Номер {{ room.number }}{% endblock %}
+{% block content %}
+<div class="head"><h1>Номер {{ room.number }}</h1>
+<form class="inline" method="post" action="{{ url_for('room_delete', room_id=room.id) }}" onsubmit="return confirm('Удалить номер?')"><button class="btn">Удалить</button></form></div>
+<div class="grid g2">
+  <div>
+    <table>
+      <tr><th>Категория</th><td>{{ room.room_type }}</td></tr>
+      <tr><th>Этаж</th><td>{{ room.floor }}</td></tr>
+      <tr><th>Вместимость</th><td>{{ room.capacity }} чел.</td></tr>
+      <tr><th>Цена за ночь</th><td>{{ room.price_per_night|money }}</td></tr>
+      <tr><th>Сейчас</th><td>{% if room.state=='free' %}свободен{% elif room.state=='repair' %}на ремонте{% else %}занят ({{ room.guest }}) до {{ room.busy_until|d }}{% endif %}</td></tr>
+    </table>
+  </div>
+  <form method="post" action="{{ url_for('room_edit', room_id=room.id) }}">
+    <h2 style="margin-top:0">Изменить</h2>
+    <div class="row">
+      <div><label>Номер</label><input name="number" value="{{ room.number }}" required></div>
+      <div><label>Этаж</label><input type="number" name="floor" value="{{ room.floor }}" required></div>
+    </div>
+    <label>Категория</label><select name="type_id">{% for t in types %}<option value="{{ t.id }}" {{ 'selected' if t.id==room.type_id }}>{{ t.name }}</option>{% endfor %}</select>
+    <label>Техническое состояние</label><select name="status">
+      <option value="ok" {{ 'selected' if room.tech_status=='ok' }}>исправен</option>
+      <option value="repair" {{ 'selected' if room.tech_status=='repair' }}>на ремонте</option></select>
+    <p><button class="btn">Сохранить</button></p>
+  </form>
+</div>
+<h2>История бронирований</h2>
+<table><tr><th>№</th><th>Гость</th><th>Заезд</th><th>Выезд</th><th>Ночей</th><th>Сумма</th><th>Статус</th></tr>
+{% for b in bookings %}
+<tr><td><a href="{{ url_for('booking_detail', booking_id=b.id) }}">{{ b.id }}</a></td><td><a href="{{ url_for('guest_detail', guest_id=b.guest_id) }}">{{ b.guest }}</a></td>
+<td>{{ b.check_in|d }}</td><td>{{ b.check_out|d }}</td><td>{{ b.nights }}</td><td>{{ b.total_cost|money }}</td><td>{{ status(b.status) }}</td></tr>
+{% else %}<tr><td colspan="7" class="muted">Бронирований не было</td></tr>{% endfor %}
+</table>
+{% endblock %}
